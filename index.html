@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Today's US News — July 28, 2026 | English Reading Practice</title>
+<style>
+  :root {
+    --bg: #faf9f7;
+    --card-bg: #ffffff;
+    --text: #2d2d2d;
+    --text-light: #5a5a5a;
+    --accent-politics: #b22234;
+    --accent-economy: #1a5f8a;
+    --accent-research: #2d7d46;
+    --accent-gold: #b7933a;
+    --border: #e8e4df;
+    --tag-bg: #f0ede8;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --radius: 10px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @font-face {
+    font-family: 'Editorial';
+    src: local('Georgia'), local('Times New Roman');
+  }
+
+  body {
+    font-family: 'Editorial', 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    cursor: default;
+  }
+
+  /* ---- Cursor hint for clickable words ---- */
+  body.word-lookup-active .news-card p,
+  body.word-lookup-active .news-card h3 {
+    cursor: pointer;
+  }
+
+  /* ---- Header ---- */
+  header {
+    text-align: center;
+    padding: 36px 0 28px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+    color: #1a1a1a;
+  }
+  header .date {
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    font-size: 0.82rem;
+    color: var(--text-light);
+  }
+  .meta-bar span {
+    background: var(--tag-bg);
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* ---- Sections ---- */
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title.politics { color: var(--accent-politics); border-color: var(--accent-politics); }
+  .section-title.economy  { color: var(--accent-economy);  border-color: var(--accent-economy); }
+  .section-title.research { color: var(--accent-research); border-color: var(--accent-research); }
+
+  /* ---- News Cards ---- */
+  .news-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .news-card:hover {
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border-color: #d8d2c8;
+  }
+  .news-card h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
+  .news-card p {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+  .news-card .source {
+    font-size: 0.78rem;
+    color: #999;
+    font-style: italic;
+  }
+
+  /* ---- Clickable Words ---- */
+  .lookup-word {
+    cursor: pointer;
+    border-bottom: 1.5px dotted transparent;
+    transition: border-color 0.2s, background 0.2s;
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  .lookup-word:hover {
+    border-bottom-color: var(--accent-gold);
+    background: rgba(183, 147, 58, 0.08);
+  }
+  .lookup-word.active {
+    background: rgba(183, 147, 58, 0.18);
+    border-bottom-color: var(--accent-gold);
+  }
+
+  /* ---- Word Lookup Popover ---- */
+  #word-popover {
+    position: fixed;
+    z-index: 9999;
+    background: #fffef9;
+    border: 1px solid #d8d0b8;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 18px 22px;
+    min-width: 200px;
+    max-width: 320px;
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  #word-popover.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  #word-popover .pop-word {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    font-family: 'Editorial', Georgia, serif;
+  }
+  #word-popover .pop-pos {
+    font-size: 0.75rem;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+  }
+  #word-popover .pop-meaning {
+    font-size: 0.92rem;
+    color: #444;
+    line-height: 1.5;
+    padding: 8px 12px;
+    background: #faf6ec;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-gold);
+  }
+  #word-popover .pop-meaning .zh {
+    color: #6b4c1e;
+    font-weight: 600;
+  }
+  #word-popover .pop-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #bbb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background 0.2s;
+  }
+  #word-popover .pop-close:hover {
+    color: #666;
+    background: #f0ede8;
+  }
+
+  /* ---- Selection Toolbar ---- */
+  #sel-toolbar {
+    position: fixed;
+    z-index: 9998;
+    background: #2d2d2d;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+  #sel-toolbar.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  #sel-toolbar:hover {
+    background: #3d3d3d;
+  }
+
+  /* ---- Tips ---- */
+  .tips {
+    background: #f4f9ff;
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    margin-bottom: 32px;
+    font-size: 0.88rem;
+    color: #3a5a7c;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .tips .icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tips strong { color: #1a3a5c; }
+
+  /* ---- History Panel ---- */
+  #history-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 80px;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  #history-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+  #history-toggle:hover {
+    border-color: var(--accent-gold);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  #history-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--accent-gold);
+    color: #fff;
+    font-size: 0.65rem;
+    font-family: -apple-system, sans-serif;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #history-badge.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+  #history-list {
+    background: #fffef9;
+    border: 1px solid #d8d0b8;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 14px 16px;
+    max-height: 300px;
+    overflow-y: auto;
+    width: 240px;
+    font-family: -apple-system, sans-serif;
+    font-size: 0.82rem;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #history-list.open {
+    display: flex;
+  }
+  #history-list .h-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    gap: 8px;
+  }
+  #history-list .h-item:hover {
+    background: #faf6ec;
+  }
+  #history-list .h-word {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  #history-list .h-zh {
+    color: #888;
+    font-size: 0.78rem;
+  }
+  #history-clear {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #bbb;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+  #history-clear:hover { color: #c0392b; }
+
+  /* ---- Footer ---- */
+  footer {
+    text-align: center;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: #aaa;
+    margin-top: 8px;
+  }
+
+  /* ---- Mobile touch feedback ---- */
+  .news-card p, .news-card h3 {
+    -webkit-tap-highlight-color: transparent;
+  }
+  #word-popover {
+    word-break: break-word;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 600px) {
+    body { padding: 20px 14px 40px; }
+    .news-card { padding: 16px 18px; }
+    #history-panel { right: 12px; bottom: 60px; }
+    #word-popover { max-width: 260px; }
+  }
+  @media (pointer: coarse) {
+    .news-card p, .news-card h3 {
+      cursor: default;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Today's US News Brief</h1>
+  <div class="date">Tuesday, July 28, 2026</div>
+  <div class="meta-bar">
+    <span>&#128214; ~25 min read</span>
+    <span>&#128272; TOEIC 600+ level</span>
+    <span>&#128451; Politics &middot; Economy &middot; Research</span>
+  </div>
+</header>
+
+<div class="tips">
+  <span class="icon">&#128161;</span>
+  <div>
+    <strong>Click any word</strong> to look up its Chinese meaning instantly. 
+    You can also <strong>select a word or phrase</strong> with your mouse and a lookup button will appear. 
+    Your looked-up words are saved in the history panel (bottom-right) for later review.
+  </div>
+</div>
+
+<!-- ==================== POLITICS ==================== -->
+<div class="section">
+  <div class="section-title politics">&#127987; POLITICS</div>
+
+  <div class="news-card">
+    <h3>1. Trump Pauses Iran Strikes, Gives Diplomacy "One More Chance"</h3>
+    <p>
+      President Donald Trump said on Monday that he decided to pause military strikes against Iran 
+      in order to give negotiations another chance. Speaking to <em>Axios</em> aboard Air Force One, Trump stated 
+      that the US and Iran are engaged in "very deep" talks. However, he warned that if diplomacy fails, 
+      the US would resume and possibly expand military action.
+    </p>
+    <p>
+      The negotiations are mainly being mediated by Oman, with Qatar, Pakistan, Egypt, and Trump's 
+      special envoy Steve Witkoff also involved. The talks focus on two key goals: reopening the Strait of Hormuz 
+      &mdash; a critical waterway for global oil shipping &mdash; and restarting a comprehensive nuclear agreement with Iran.
+    </p>
+    <p>
+      Trump also said he would meet with Israeli Prime Minister Benjamin Netanyahu on Tuesday to discuss Iran. 
+      "We have some differences, but overall we are very close," Trump said about their positions. Meanwhile, 
+      Iran's foreign ministry issued a statement on Sunday rejecting direct talks with Washington, saying 
+      "it is not for the United States to decide when to go to war and when to stop." Iran separately 
+      confirmed that it held "productive" discussions with Oman about shipping safety in the Strait of Hormuz, 
+      but described these as technical, not political, negotiations.
+    </p>
+    <p class="source">Sources: Reuters, Axios, AP News, Iranian state media &mdash; July 27&ndash;28, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>2. Supreme Court Asked to Rule on Mail-in Voting Rules Before Midterms</h3>
+    <p>
+      The Trump administration on Monday asked the <strong>Supreme Court</strong> to step into a legal battle 
+      over <strong>mail-in voting</strong> rules, hoping to restore a presidential order that would tighten ballot 
+      procedures before November's <strong>midterm elections</strong>. The emergency request came after two lower 
+      courts blocked the order in 23 states and Washington, D.C.
+    </p>
+    <p>
+      The order, signed in March, would require federal agencies to create a <strong>state citizenship list</strong> 
+      of eligible voters and direct the Postal Service to deliver mail ballots only to people on that list. 
+      Supporters say the rules prevent fraud; opponents &mdash; including Democratic officials in the 23 states 
+      that sued &mdash; argue that the president does not have the constitutional authority to set election rules, 
+      a power reserved for <strong>Congress and the states</strong>.
+    </p>
+    <p>
+      The case raises important questions about the <strong>separation of powers</strong> and who gets to decide how 
+      Americans vote. The Supreme Court is expected to act quickly, as the midterm elections are only 
+      about three months away. The outcome could affect how millions of Americans cast their ballots 
+      in one of the most closely watched elections in recent years.
+    </p>
+    <p class="source">Sources: Reuters, Associated Press &mdash; July 27&ndash;28, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>3. Poll: Most Americans Believe the Iran Conflict Will Last Months or Years</h3>
+    <p>
+      A new poll released on Sunday shows that more than half of Americans believe the US conflict 
+      with Iran will continue for months or even years. Only a single-digit percentage of Americans 
+      believe the White House's prediction that the war will end in days or weeks.
+    </p>
+    <p>
+      The poll also revealed that only 31% of Americans say they have a clear understanding of the situation 
+      in the Strait of Hormuz. Just 40% believe the US has the upper hand in the conflict, while 
+      76% think the war with Iran has been more difficult than the administration expected.
+    </p>
+    <p>
+      With midterm elections approaching in November, the war's unpopularity is becoming a growing 
+      political concern. Rising gas prices &mdash; which broke through $4 per gallon again in July &mdash; and increasing 
+      shipping costs are adding to public frustration. Several Republican senators have openly said they 
+      believed the war was a mistake from the beginning. On the Iranian side, Supreme Leader Ayatollah 
+      Khamenei stated last week that Iran "will not bow to military pressure" and that the country is 
+      prepared for a long conflict if necessary &mdash; a sign that both sides may be digging in for the long term.
+    </p>
+    <p class="source">Sources: CNN, NBC News polling; Iranian state media &mdash; July 27, 2026</p>
+  </div>
+</div>
+
+<!-- ==================== ECONOMY ==================== -->
+<div class="section">
+  <div class="section-title economy">&#128176; ECONOMY</div>
+
+  <div class="news-card">
+    <h3>4. Fed Interest Rate Decision Looms &mdash; Market Expects a Hold</h3>
+    <p>
+      The Federal Reserve will announce its latest interest rate decision on Wednesday, and markets widely 
+      expect the central bank to keep rates unchanged. However, the decision comes at a confusing 
+      moment for the US economy. On one hand, unemployment remains very low and the number of people 
+      filing for jobless benefits is near historic lows &mdash; signals of a strong labor market.
+    </p>
+    <p>
+      On the other hand, wage growth has slowed to near pre-pandemic levels, which would normally 
+      reduce pressure on the Fed to raise rates. But some economists argue this slowdown is a "statistical 
+      illusion" &mdash; once you remove certain sectors like private education and healthcare, wage growth 
+      remains strong. This means the labor market may still be adding to inflation pressure.
+    </p>
+    <p>
+      Trump publicly pressured the Fed on Monday, calling for the US to have the "lowest interest rates in 
+      the world" and praising Fed Chair Kevin Warsh. The relationship between the White House and the 
+      independent central bank remains a closely watched issue.
+    </p>
+    <p style="color:#8a6d20;font-size:0.88rem;padding:6px 0 0;">
+      &#128161; <strong>What this means for you:</strong> The Fed's interest rate decisions affect the cost of 
+      mortgages, car loans, and credit card payments. If rates stay high, borrowing money for a home 
+      or a car remains more expensive for ordinary Americans.
+    </p>
+    <p class="source">Sources: The Wall Street Journal, Bloomberg &mdash; July 27&ndash;28, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>5. Nvidia Drops 5% as AI Spending Worries Grow; Apple Reclaims Top Spot</h3>
+    <p>
+      Nvidia shares fell 5% on Monday as concerns grew over the company's massive $750 billion 
+      AI infrastructure investment plan. The company's credit default swaps (CDS) &mdash; a measure of 
+      how risky investors think it is to lend Nvidia money &mdash; surged by a record 14 basis points in a single day.
+    </p>
+    <p>
+      The broader chip sector also suffered, with the Philadelphia Semiconductor Index dropping more than 2%. 
+      SanDisk fell 11%, and SK Hynix briefly dropped 10%. The sell-off was partly triggered by worries about 
+      whether the enormous spending on AI infrastructure can actually produce enough returns to justify the investment.
+    </p>
+    <p>
+      Meanwhile, Apple rose 1.2% to a new record high, pushing its market value to approximately 
+      $4.93 trillion &mdash; once again surpassing Nvidia's $4.78 trillion to become the world's most 
+      valuable company. Apple has benefited from its relatively conservative approach to capital spending 
+      compared to its AI-heavy rivals.
+    </p>
+    <p style="color:#8a6d20;font-size:0.88rem;padding:6px 0 0;">
+      &#128161; <strong>What this means for you:</strong> The sharp drop shows that investors are growing worried 
+      about whether the billions of dollars pouring into AI will actually lead to profits. If this concern 
+      spreads, it could slow down hiring and investment across the entire tech industry.
+    </p>
+    <p class="source">Sources: The Wall Street Journal, Bloomberg, CNBC &mdash; July 27, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>6. US Core Capital Goods Orders Beat Expectations, Fueled by AI Investment Boom</h3>
+    <p>
+      New orders for core capital goods &mdash; a key measure of business investment that excludes 
+      aircraft and military equipment &mdash; rose 0.9% in June, beating economists' expectations of 0.7%. 
+      The May figure was also revised upward to a strong 1.9% gain.
+    </p>
+    <p>
+      Even more impressive, shipments of core capital goods jumped 1.9% in June, far exceeding the 
+      0.6% forecast. This suggests that not only are companies ordering more equipment, but they are actually 
+      receiving and using it &mdash; a sign of genuine investment activity rather than just future plans.
+    </p>
+    <p>
+      Analysts say the AI spending boom is a major driver behind these numbers. Companies across 
+      industries are investing heavily in data centers, advanced chips, and computing infrastructure to stay 
+      competitive in the artificial intelligence race. This investment cycle is providing significant support 
+      to the US economy in the first half of 2026.
+    </p>
+    <p style="color:#8a6d20;font-size:0.88rem;padding:6px 0 0;">
+      &#128161; <strong>What this means for you:</strong> When companies order more machines and equipment, 
+      it is often a sign that they expect to grow and may hire more workers in the coming months. 
+      Strong business investment usually points to a healthy job market ahead.
+    </p>
+    <p class="source">Sources: US Commerce Department, The Wall Street Journal &mdash; July 27, 2026</p>
+  </div>
+</div>
+
+<!-- ==================== RESEARCH ==================== -->
+<div class="section">
+  <div class="section-title research">&#128300; RESEARCH &amp; SCIENCE</div>
+
+  <div class="news-card">
+    <h3>7. Brain Neurons Are Smarter Than We Thought: Dendrites Can Predict the Future</h3>
+    <p>
+      A groundbreaking study from <strong>UT Southwestern Medical Center</strong> has completely changed how scientists 
+      understand brain cells. Published in <em>Science</em> this month, the research shows that <strong>dendrites</strong> 
+      &mdash; the branch-like extensions of neurons that receive signals &mdash; can actually process information 
+      <em>independently</em> from the main cell body.
+    </p>
+    <p>
+      For over a century, scientists believed dendrites were simply passive receivers that collected signals 
+      and passed them to the cell body. But using advanced 3D microscopes and a new voltage sensor called 
+      JEDI3sub, the research team observed living mouse brains and discovered that individual dendrite branches 
+      can simultaneously <strong>store memories, sense the current environment, and predict future events</strong> 
+      &mdash; all at the same time. This means a single neuron works more like a <strong>parallel processor</strong> 
+      than a simple on/off switch.
+    </p>
+    <p>
+      "This study completely changes our understanding of how brain cells work," said Dr. Attila Losonczy, 
+      the lead researcher. The discovery could lead to new approaches for treating memory disorders and 
+      understanding how the brain creates our experience of reality. It also suggests that the brain's 
+      information-processing capacity is far greater than previously estimated.
+    </p>
+    <p class="source">Source: Science (journal) &mdash; July 2026 | UT Southwestern Medical Center &mdash; July 28, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>8. US Lab Creates World's Strongest Superconducting Magnet at 32 Tesla</h3>
+    <p>
+      The <strong>National High Magnetic Field Laboratory</strong> (National MagLab) in Florida has built the world's 
+      strongest <strong>superconducting magnet</strong>, reaching a magnetic field strength of <strong>32 tesla (T)</strong>. 
+      This is 33% stronger than the previous record and about <strong>3,000 times stronger</strong> than a typical 
+      refrigerator magnet.
+    </p>
+    <p>
+      Superconducting magnets are essential to many technologies, from <strong>MRI machines</strong> in hospitals 
+      to <strong>particle accelerators</strong> and <strong>nuclear fusion reactors</strong>. What makes this new 
+      magnet special is that it is fully superconducting, meaning it can operate continuously without 
+      consuming enormous amounts of electricity &mdash; unlike resistive magnets that need constant power.
+    </p>
+    <p>
+      "This is a transformational moment for magnet technology &mdash; a real revolution," said MagLab Director 
+      Greg Boebinger. The stronger magnet will help researchers in physics, chemistry, biology, and quantum 
+      science make new discoveries. The lab makes its facilities available to scientists worldwide. Engineers 
+      believe superconducting magnets could eventually reach over <strong>100 tesla</strong>, though 
+      that will require new materials that don't exist yet.
+    </p>
+    <p class="source">Source: National MagLab / NBC News &mdash; July 27, 2026</p>
+  </div>
+
+  <div class="news-card">
+    <h3>9. US Researchers Make Solar Panel Manufacturing 20 Times Faster</h3>
+    <p>
+      Scientists at the <strong>National Renewable Energy Laboratory</strong> (NREL) in Colorado have developed 
+      a new manufacturing technique that produces high-efficiency solar cells <strong>20 times faster</strong> 
+      than current methods. The breakthrough, reported on July 28, could dramatically <strong>lower the cost</strong> 
+      of advanced solar panels from around $20&ndash;50 per watt to just <strong>$0.20&ndash;0.80 per watt</strong>.
+    </p>
+    <p>
+      The new method, called <strong>Dynamic Hydride Vapor Phase Epitaxy (D-HVPE)</strong>, improves upon a 
+      50-year-old technique to grow semiconductor crystals at speeds of up to 320 micrometers per hour &mdash; 
+      compared to just 15 micrometers per hour with the standard approach. Using this technique, the team 
+      has already produced solar cells with a <strong>25% conversion efficiency</strong> and believes they 
+      can reach 27% or higher.
+    </p>
+    <p>
+      These advanced <strong>III-V solar cells</strong> (made from elements like gallium and arsenic) have 
+      achieved record efficiencies above 43% in laboratory settings, but their high manufacturing cost has 
+      limited them to niche applications like satellites and drones. If D-HVPE can be scaled up for 
+      commercial production, these ultra-efficient solar cells could become affordable for widespread use, 
+      helping to accelerate the transition to clean energy.
+    </p>
+    <p class="source">Source: National Renewable Energy Laboratory (NREL) &mdash; July 28, 2026</p>
+  </div>
+</div>
+
+<footer>
+  <p>&#128218; All articles adapted from Reuters, Associated Press, The Wall Street Journal, Bloomberg, Science, and other major sources.</p>
+  <p>Content curated and leveled for TOEIC ~600 learners | July 28, 2026</p>
+</footer>
+
+<!-- ============ Word Lookup Popover ============ -->
+<div id="word-popover">
+  <button class="pop-close" id="pop-close-btn">&times;</button>
+  <div class="pop-word" id="pop-word"></div>
+  <div class="pop-pos" id="pop-pos"></div>
+  <div class="pop-meaning" id="pop-meaning"></div>
+</div>
+
+<!-- ============ Selection Toolbar ============ -->
+<div id="sel-toolbar">&#128269; Look up "<span id="sel-word"></span>"</div>
+
+<!-- ============ History Panel ============ -->
+<div id="history-panel">
+  <div id="history-list">
+    <div id="history-clear">Clear all</div>
+  </div>
+  <button id="history-toggle" title="Lookup History">&#128214;<span id="history-badge">0</span></button>
+</div>
+
+<script>
+// ============================================================
+//  BUILT-IN ENGLISH–CHINESE DICTIONARY
+//  ~700+ words covering the articles + TOEIC-level vocabulary
+// ============================================================
+const DICT = {
+
+  // ---- A ----
+  ability:"n. 能力",
+  aboard:"prep./adv. 在（飞机、船）上",
+  according:"prep. 根据",
+  achieve:"v. 达到，实现",
+  across:"prep. 遍及，跨越",
+  action:"n. 行动",
+  activity:"n. 活动",
+  actually:"adv. 实际上",
+  adding:"v. 增加",
+  administration:"n. 政府，管理",
+  advanced:"adj. 先进的",
+  adjuvant:"n. 佐剂，辅助剂",
+  against:"prep. 反对，对抗",
+  aggressive:"adj. 侵略性的，侵袭性的",
+  agreement:"n. 协议",
+  aid:"n./v. 援助",
+  aircraft:"n. 飞机",
+  alike:"adv. 同样地",
+  allocate:"v. 分配，拨款",
+  allow:"v. 允许",
+  already:"adv. 已经",
+  ammunition:"n. 弹药",
+  among:"prep. 在……之中",
+  amount:"n. 数量",
+  analysts:"n. 分析人士",
+  angered:"v. 激怒",
+  announce:"v. 宣布",
+  appear:"v. 出现",
+  approach:"n./v. 方法，接近",
+  approaching:"v. 临近",
+  approximately:"adv. 大约",
+  area:"n. 地区，领域",
+  argue:"v. 争论，认为",
+  artificial:"adj. 人工的",
+  attack:"n./v. 攻击",
+  available:"adj. 可用的",
+  avoid:"v. 避免",
+  aboard:"prep./adv. 在（飞机等）上",
+
+  // ---- B ----
+  bacteria:"n. 细菌",
+  bacterial:"adj. 细菌的",
+  bank:"n. 银行",
+  basis:"n. 基础",
+  battlefield:"n. 战场",
+  beat:"v. 击败，超过",
+  become:"v. 变成",
+  beginning:"n. 开始",
+  behavior:"n. 行为",
+  believe:"v. 相信",
+  benefit:"v./n. 受益，利益",
+  benefits:"n. 福利，救济金",
+  billion:"n. 十亿",
+  bills:"n. 法案，账单",
+  biology:"n. 生物学",
+  block:"v./n. 阻止，块",
+  boom:"n./v. 繁荣，激增",
+  both:"adj./pron. 两者",
+  brand:"adj./n. 全新的，品牌",
+  break:"v. 打破",
+  breakthrough:"n. 突破",
+  bring:"v. 带来",
+  broke:"v. (break过去式) 突破",
+  broader:"adj. 更广泛的",
+  build:"v. 建立",
+  business:"n. 商业",
+
+  // ---- C ----
+  call:"v. 称呼，打电话",
+  called:"v. 被称为",
+  calling:"v. 呼吁，号召",
+  cancer:"n. 癌症",
+  capability:"n. 能力",
+  capital:"n./adj. 资本，首都",
+  care:"n./v. 护理，关心",
+  cause:"v./n. 导致，原因",
+  cells:"n. 细胞",
+  center:"n. 中心",
+  central:"adj. 中央的",
+  certain:"adj. 某些",
+  chair:"n. 主席",
+  chance:"n. 机会",
+  chemical:"adj./n. 化学的，化学品",
+  chip:"n. 芯片",
+  clear:"adj. 清楚的",
+  clinical:"adj. 临床的",
+  closely:"adv. 密切地",
+  combined:"v. 结合",
+  commerce:"n. 商业",
+  common:"adj. 常见的",
+  company:"n. 公司",
+  compared:"v. 比较",
+  competitive:"adj. 有竞争力的",
+  compound:"n. 化合物",
+  comprehensive:"adj. 全面的",
+  computing:"n. 计算",
+  concern:"n./v. 担忧，关注",
+  concerns:"n. 担忧",
+  conflict:"n. 冲突",
+  confusing:"adj. 令人困惑的",
+  congress:"n. 国会",
+  conservative:"adj. 保守的",
+  continue:"v. 继续",
+  control:"v./n. 控制",
+  cost:"n./v. 成本，花费",
+  costs:"n. 成本，费用",
+  could:"modal v. 可以，可能",
+  council:"n. 委员会",
+  create:"v. 创造",
+  credit:"n. 信用",
+  critical:"adj. 关键的，批评的",
+  cycle:"n. 周期，循环",
+
+  // ---- D ----
+  dangerous:"adj. 危险的",
+  data:"n. 数据",
+  deal:"n./v. 协议，处理",
+  debate:"n./v. 辩论",
+  decide:"v. 决定",
+  decision:"n. 决定",
+  defend:"v. 防御",
+  delay:"n./v. 拖延",
+  demonstrate:"v. 展示，证明",
+  department:"n. 部门",
+  dependent:"adj. 依赖的",
+  design:"n./v. 设计",
+  designer:"n./adj. 设计师，设计的",
+  despite:"prep. 尽管",
+  develop:"v. 发展，开发",
+  difference:"n. 差异",
+  different:"adj. 不同的",
+  difficult:"adj. 困难的",
+  diplomacy:"n. 外交",
+  diplomatic:"adj. 外交的",
+  discover:"v. 发现",
+  discovery:"n. 发现",
+  discuss:"v. 讨论",
+  disease:"n. 疾病",
+  dna:"n. 脱氧核糖核酸",
+  dollar:"n. 美元",
+  dramatically:"adv. 显著地，急剧地",
+  driver:"n. 驱动因素",
+  drop:"v. 下降",
+  drugs:"n. 药物",
+
+  // ---- E ----
+  early:"adj./adv. 早期的",
+  economic:"adj. 经济的",
+  economists:"n. 经济学家",
+  economy:"n. 经济",
+  edit:"v. 编辑",
+  editing:"n. 编辑",
+  education:"n. 教育",
+  effect:"n. 影响，效果",
+  effective:"adj. 有效的",
+  effectively:"adv. 有效地",
+  effectiveness:"n. 有效性",
+  effort:"n. 努力",
+  election:"n. 选举",
+  else:"adv. 其他",
+  engaged:"adj. 参与的，从事的",
+  enormous:"adj. 巨大的",
+  entire:"adj. 整个的",
+  entirely:"adv. 完全地",
+  enzyme:"n. 酶",
+  equipment:"n. 设备",
+  eventually:"adv. 最终",
+  evidence:"n. 证据",
+  evolve:"v. 进化",
+  exceed:"v. 超过",
+  exclude:"v. 排除",
+  exercise:"n./v. 练习",
+  exist:"v. 存在",
+  existing:"adj. 现有的",
+  expand:"v. 扩大",
+  expands:"v. 扩展",
+  expect:"v. 预期",
+  expectation:"n. 预期",
+  expected:"v. 预期",
+  expensive:"adj. 昂贵的",
+
+  // ---- F ----
+  fail:"v. 失败",
+  failing:"adj. 失败的",
+  far:"adv. 远远",
+  fed:"n. 美联储",
+  federal:"adj. 联邦的",
+  fell:"v. 下跌",
+  figure:"n. 数字",
+  filing:"v. 提交（申请）",
+  financial:"adj. 金融的",
+  finish:"v. 完成",
+  focus:"v./n. 聚焦，重点",
+  forces:"n. 部队",
+  forecast:"n./v. 预测",
+  foreign:"adj. 外国的",
+  found:"v. 发现",
+  frustration:"n. 沮丧，不满",
+  fueled:"v. 推动，加剧",
+  funds:"n. 资金",
+  future:"adj./n. 未来的，将来",
+
+  // ---- G ----
+  gain:"n./v. 增长，获得",
+  gallon:"n. 加仑",
+  gas:"n. 汽油，天然气",
+  gene:"n. 基因",
+  general:"adj. 普遍的，将军",
+  genetic:"adj. 基因的，遗传的",
+  genome:"n. 基因组",
+  genuine:"adj. 真实的",
+  global:"adj. 全球的",
+  goal:"n. 目标",
+  goods:"n. 商品",
+  government:"n. 政府",
+  greatly:"adv. 大大地",
+  growing:"adj. 增长的",
+  growth:"n. 增长",
+
+  // ---- H ----
+  half:"n./adj. 一半",
+  hand:"n. 手，方面",
+  hard:"adj./adv. 困难的，努力地",
+  health:"n. 健康",
+  healthcare:"n. 医疗保健",
+  hearing:"n. 听证会",
+  heavily:"adv. 大量地，沉重地",
+  help:"v./n. 帮助",
+  helper:"n. 助手，帮助者",
+  hidden:"adj. 隐藏的",
+  historic:"adj. 历史性的",
+  hold:"v. 保持，持有",
+  hope:"n./v. 希望",
+  hospital:"n. 医院",
+  however:"adv. 然而",
+  human:"adj./n. 人类的，人",
+
+  // ---- I ----
+  identify:"v. 识别，确认",
+  illusion:"n. 幻觉，错觉",
+  important:"adj. 重要的",
+  impressive:"adj. 令人印象深刻的",
+  improve:"v. 改善，提高",
+  include:"v. 包括",
+  increase:"v./n. 增加",
+  independent:"adj. 独立的",
+  index:"n. 指数",
+  industries:"n. 行业",
+  industry:"n. 行业，工业",
+  infection:"n. 感染",
+  inflation:"n. 通货膨胀",
+  inform:"v. 通知",
+  infrastructure:"n. 基础设施",
+  insist:"v. 坚持",
+  instead:"adv. 相反，代替",
+  intelligence:"n. 智能，情报",
+  interest:"n. 利息，兴趣",
+  investment:"n. 投资",
+  investors:"n. 投资者",
+  involve:"v. 涉及",
+  involved:"adj. 参与的",
+  issue:"n./v. 问题，议题",
+  itself:"pron. 它自己",
+
+  // ---- J ----
+  jobless:"adj. 失业的",
+  justify:"v. 证明……合理",
+  july:"n. 七月",
+
+  // ---- K ----
+  keep:"v. 保持",
+  key:"adj./n. 关键的，钥匙",
+  kill:"v. 杀死",
+
+  // ---- L ----
+  labor:"n. 劳动力",
+  laboratory:"n. 实验室",
+  lack:"v./n. 缺乏",
+  large:"adj. 大的",
+  last:"v./adj. 持续，上次",
+  latest:"adj. 最新的",
+  laureate:"n. 获奖者",
+  lead:"v. 导致，领导",
+  leading:"adj. 主要的，领先的",
+  learned:"v. 学会",
+  leave:"v. 离开",
+  legislation:"n. 立法",
+  lend:"v. 借出",
+  level:"n. 水平",
+  levels:"n. 水平",
+  library:"n. 图书馆，库",
+  likely:"adj./adv. 可能的",
+  location:"n. 位置",
+  long:"adj./adv. 长的，长期",
+  lose:"v. 失去",
+  low:"adj. 低的",
+  lower:"v./adj. 降低，较低的",
+  lungs:"n. 肺",
+
+  // ---- M ----
+  major:"adj. 主要的，重大的",
+  manage:"v. 管理",
+  market:"n. 市场",
+  massive:"adj. 巨大的",
+  materials:"n. 材料",
+  matter:"n./v. 事情，重要",
+  may:"modal v. 可能",
+  mean:"v. 意味着",
+  meaning:"n. 含义",
+  means:"n./v. 方法，意味着",
+  meant:"v. (mean过去式) 意味着",
+  measure:"n./v. 衡量，措施",
+  medical:"adj. 医疗的",
+  medication:"n. 药物",
+  medicine:"n. 医学，药物",
+  meet:"v. 会面",
+  method:"n. 方法",
+  midterm:"adj. 中期的",
+  might:"modal v. 可能",
+  military:"adj./n. 军事的，军队",
+  million:"n. 百万",
+  minimal:"adj. 最小的",
+  missing:"adj. 缺失的",
+  mistake:"n. 错误",
+  model:"n. 模型",
+  modern:"adj. 现代的",
+  molecular:"adj. 分子的",
+  molecule:"n. 分子",
+  moment:"n. 时刻",
+  monday:"n. 星期一",
+  money:"n. 钱",
+  month:"n. 月",
+  more:"adv./adj. 更多",
+  moreover:"adv. 此外",
+  most:"adv./adj. 最多，大多数",
+  mostly:"adv. 主要地",
+  move:"n./v. 行动，移动",
+
+  // ---- N ----
+  nation:"n. 国家",
+  natural:"adj. 自然的",
+  naturally:"adv. 自然地",
+  nature:"n. 自然，性质",
+  nearly:"adv. 几乎",
+  need:"v./n. 需要",
+  negotiation:"n. 谈判",
+  netanyahu:"n. (专有名词) 内塔尼亚胡",
+  neuroendocrine:"adj. 神经内分泌的",
+  normal:"adj. 正常的",
+  normally:"adv. 通常",
+  note:"n./v. 注意，笔记",
+  notice:"v./n. 注意",
+  nuclear:"adj. 核的",
+  nuclease:"n. 核酸酶",
+  number:"n. 数字",
+
+  // ---- O ----
+  occur:"v. 发生",
+  office:"n. 办公室，职务",
+  official:"n./adj. 官员，官方的",
+  oil:"n. 石油",
+  once:"adv./conj. 一旦，曾经",
+  open:"adj./v. 公开的，打开",
+  openly:"adv. 公开地",
+  order:"n./v. 订单，命令",
+  original:"n./adj. 原始，最初的",
+  other:"adj./pron. 其他",
+  otherwise:"adv. 否则",
+  outcome:"n. 结果",
+  overall:"adv. 总体上",
+  ovaries:"n. 卵巢",
+
+  // ---- P ----
+  pace:"n. 速度，步伐",
+  paid:"v. (pay过去式) 支付",
+  pandemic:"n. 疫情",
+  part:"n. 部分",
+  parties:"n. 政党，各方",
+  partly:"adv. 部分地",
+  pass:"v. 通过",
+  past:"adj./n. 过去的",
+  path:"n. 道路，路径",
+  patient:"n./adj. 病人，耐心的",
+  pattern:"n. 模式",
+  pause:"v./n. 暂停",
+  payment:"n. 付款",
+  pentagon:"n. 五角大楼（美国国防部）",
+  percent:"n. 百分比",
+  percentage:"n. 百分比",
+  perform:"v. 表现，执行",
+  perhaps:"adv. 也许",
+  period:"n. 时期",
+  plan:"n./v. 计划",
+  plant:"n. 植物，工厂",
+  policy:"n. 政策",
+  political:"adj. 政治的",
+  poll:"n. 民意调查",
+  position:"n. 位置，立场",
+  possibly:"adv. 可能地",
+  potential:"adj./n. 潜在的，潜力",
+  potentially:"adv. 潜在地",
+  power:"n. 力量，权力",
+  powerful:"adj. 强大的",
+  practice:"n./v. 实践，练习",
+  praising:"v. 赞扬",
+  precise:"adj. 精确的",
+  prediction:"n. 预测",
+  present:"v./adj. 展示，目前的",
+  president:"n. 总统",
+  pressure:"n./v. 压力，施压",
+  private:"adj. 私人的",
+  produce:"v. 生产，产生",
+  programmable:"adj. 可编程的",
+  property:"n. 性质，财产",
+  prostate:"n. 前列腺",
+  protein:"n. 蛋白质",
+  provide:"v. 提供",
+  public:"adj./n. 公共的，公众",
+  publicly:"adv. 公开地",
+  publish:"v. 发表",
+  push:"v./n. 推动，推动力",
+
+  // ---- Q ----
+  question:"n./v. 问题，质疑",
+  quickly:"adv. 快速地",
+
+  // ---- R ----
+  raise:"v. 提高，增加",
+  rate:"n. 利率，比率",
+  rather:"adv. 相当，而不是",
+  rb:"n. (视网膜母细胞瘤基因)",
+  reach:"v./n. 达到，到达",
+  receiving:"v. 接收",
+  recently:"adv. 最近",
+  record:"n./v. 记录，创纪录的",
+  reduce:"v. 减少",
+  relation:"n. 关系",
+  relationship:"n. 关系",
+  release:"v./n. 发布",
+  remain:"v. 保持，仍然",
+  remove:"v. 移除",
+  report:"n./v. 报告",
+  republican:"adj./n. 共和党的，共和党人",
+  rescue:"v. 拯救",
+  research:"n./v. 研究",
+  reserve:"n. 储备，美联储",
+  resist:"v. 抵抗",
+  resistance:"n. 耐药性，抵抗",
+  responsible:"adj. 负责的",
+  restore:"v. 恢复",
+  result:"n./v. 结果",
+  return:"n./v. 回报，返回",
+  reveal:"v. 揭示",
+  revise:"v. 修正",
+  rise:"v./n. 上涨",
+  risk:"n./v. 风险",
+  risky:"adj. 有风险的",
+  rival:"n. 竞争对手",
+  role:"n. 角色，作用",
+  rule:"n./v. 规则，统治",
+  run:"v. 运行",
+  russia:"n. 俄罗斯",
+
+  // ---- S ----
+  scientist:"n. 科学家",
+  scissors:"n. 剪刀",
+  sector:"n. 部门，行业",
+  semiconductor:"n. 半导体",
+  senator:"n. 参议员",
+  serious:"adj. 严重的",
+  service:"n. 服务",
+  several:"adj. 几个",
+  share:"n./v. 股票，分享",
+  shipping:"n. 航运",
+  show:"v. 显示",
+  signal:"n. 信号",
+  significant:"adj. 显著的",
+  similar:"adj. 相似的",
+  since:"conj./prep. 自从",
+  single:"adj. 单一的",
+  situation:"n. 情况",
+  slow:"adj. 缓慢的",
+  slowdown:"n. 放缓",
+  small:"adj. 小的",
+  source:"n. 来源",
+  spare:"adj. 备用的",
+  speaking:"v. 说",
+  special:"adj. 特别的",
+  specific:"adj. 特定的",
+  speed:"v./n. 加速，速度",
+  spend:"v. 花费",
+  spending:"n. 支出",
+  spot:"n. 位置，点",
+  state:"v./n. 陈述，州",
+  still:"adv. 仍然",
+  stop:"v./n. 停止",
+  strait:"n. 海峡",
+  strategic:"adj. 战略的",
+  strength:"n. 力量，优势",
+  strike:"n./v. 打击，罢工",
+  strong:"adj. 强大的",
+  structural:"adj. 结构的",
+  study:"n./v. 研究",
+  suffer:"v. 遭受",
+  suggest:"v. 表明，建议",
+  sunday:"n. 星期天",
+  support:"n./v. 支持",
+  surge:"v./n. 飙升",
+  surpass:"v. 超过",
+  survival:"n. 生存",
+  swap:"n. 互换",
+
+  // ---- T ----
+  talk:"n./v. 谈话，谈判",
+  target:"v./n. 瞄准，目标",
+  team:"n. 团队",
+  technique:"n. 技术",
+  term:"n. 术语，期限",
+  than:"conj. 比",
+  therefore:"adv. 因此",
+  think:"v. 认为",
+  threat:"n. 威胁",
+  through:"prep. 通过",
+  throughout:"prep. 在整个……期间",
+  tiny:"adj. 微小的",
+  together:"adv. 一起",
+  toolkit:"n. 工具包",
+  total:"adj./n. 总的，总数",
+  toward:"prep. 朝向",
+  trade:"n./v. 贸易",
+  training:"n. 训练",
+  treat:"v. 治疗，对待",
+  treatment:"n. 治疗",
+  trial:"n. 试验",
+  trillion:"n. 万亿",
+  trigger:"v. 触发",
+  trump:"n. (专有名词) 特朗普",
+  tuesday:"n. 星期二",
+  tumor:"n. 肿瘤",
+  turn:"v./n. 转向，轮流",
+  type:"n. 类型",
+
+  // ---- U ----
+  ukraine:"n. 乌克兰",
+  unchanged:"adj. 不变的",
+  uncover:"v. 发现，揭开",
+  understand:"v. 理解",
+  understanding:"n. 理解",
+  unemployment:"n. 失业",
+  united:"adj. 联合的",
+  until:"conj./prep. 直到",
+  upward:"adv. 向上",
+  used:"v./adj. 使用，用过的",
+
+  // ---- V ----
+  valuable:"adj. 有价值的",
+  value:"n. 价值",
+  vancomycin:"n. 万古霉素（抗生素）",
+  variant:"n. 变体",
+  various:"adj. 各种各样的",
+  vehicle:"n. 车辆",
+  version:"n. 版本",
+  vulnerability:"n. 脆弱性，弱点",
+
+  // ---- W ----
+  wage:"n. 工资",
+  war:"n. 战争",
+  warn:"v. 警告",
+  waterway:"n. 水道，航道",
+  weakness:"n. 弱点",
+  weapon:"n. 武器",
+  week:"n. 周",
+  whether:"conj. 是否",
+  while:"conj. 而，当……时",
+  white:"adj. 白色的",
+  widely:"adv. 广泛地",
+  within:"prep. 在……之内",
+  without:"prep. 没有",
+  work:"v./n. 工作，起作用",
+  world:"n. 世界",
+  worry:"n./v. 担忧",
+  would:"modal v. 将会",
+
+  // ---- Y ----
+  year:"n. 年",
+
+  // ---- New words from updated research articles ----
+  accelerator:"n. 加速器",
+  affordable:"adj. 负担得起的",
+  arsenic:"n. 砷",
+  branch:"n. 分支",
+  brain:"n. 大脑",
+  capacity:"n. 容量，能力",
+  chemistry:"n. 化学",
+  completely:"adv. 完全地",
+  consume:"v. 消耗",
+  continuously:"adv. 连续地",
+  conversion:"n. 转换",
+  crystal:"n. 晶体",
+  dendrite:"n. 树突",
+  disorder:"n. 疾病，障碍",
+  drone:"n. 无人机",
+  efficiency:"n. 效率",
+  electricity:"n. 电力",
+  environment:"n. 环境",
+  essential:"adj. 必不可少的",
+  estimate:"v./n. 估计",
+  eventually:"adv. 最终",
+  everywhere:"adv. 到处",
+  experience:"n./v. 体验，经验",
+  fusion:"n. 核聚变",
+  gallium:"n. 镓",
+  greater:"adj. 更大的",
+  groundbreaking:"adj. 开创性的",
+  hospital:"n. 医院",
+  independently:"adv. 独立地",
+  information:"n. 信息",
+  laboratory:"n. 实验室",
+  living:"adj./n. 活的，生活",
+  lower:"v./adj. 降低，较低的",
+  machine:"n. 机器",
+  magnetic:"adj. 磁的",
+  magnet:"n. 磁铁",
+  making:"v. 使，制造",
+  manufacturing:"n. 制造",
+  memory:"n. 记忆",
+  micrometer:"n. 微米",
+  microscope:"n. 显微镜",
+  mouse:"n. 老鼠",
+  mri:"n. 核磁共振成像",
+  neuron:"n. 神经元",
+  operate:"v. 运行，操作",
+  parallel:"adj. 并行的",
+  particle:"n. 粒子",
+  passive:"adj. 被动的",
+  physics:"n. 物理学",
+  predict:"v. 预测",
+  previous:"adj. 以前的",
+  processor:"n. 处理器",
+  quantum:"adj. 量子的",
+  reality:"n. 现实",
+  receiver:"n. 接收器",
+  refrigerator:"n. 冰箱",
+  resistive:"adj. 电阻的",
+  revolution:"n. 革命",
+  satellite:"n. 卫星",
+  sense:"n./v. 感知，感觉",
+  sensor:"n. 传感器",
+  simultaneously:"adv. 同时地",
+  single:"adj. 单一的",
+  smarter:"adj. 更聪明的",
+  solar:"adj. 太阳能的",
+  "solar cell":"n. 太阳能电池",
+  superconducting:"adj. 超导的",
+  tesla:"n. 特斯拉（磁场单位）",
+  thought:"n./v. 想法，认为",
+  transition:"n. 转变，过渡",
+  transformational:"adj. 变革性的",
+  ultra:"adj. 超，极端",
+  voltage:"n. 电压",
+  widespread:"adj. 广泛的",
+  worldwide:"adj./adv. 全世界的",
+
+  // ---- Words from SCOTUS + Iran perspective + econ context ----
+  authority:"n. 权力，权威",
+  ballot:"n. 选票",
+  borrow:"v. 借入",
+  bow:"v. 屈服，低头",
+  card:"n. 卡片",
+  citizenship:"n. 公民身份",
+  constitutional:"adj. 宪法的",
+  court:"n. 法院",
+  credit:"n. 信用",
+  eligible:"adj. 符合条件的",
+  emergency:"n. 紧急情况",
+  federal:"adj. 联邦的",
+  fraud:"n. 欺诈",
+  healthy:"adj. 健康的",
+  hire:"v. 雇佣",
+  khamenei:"n. (专有名词) 哈梅内伊",
+  legal:"adj. 法律的",
+  loan:"n. 贷款",
+  machine:"n. 机器",
+  mail:"n./v. 邮件，邮寄",
+  ministry:"n. 部（政府部门）",
+  mortgage:"n. 抵押贷款",
+  opponent:"n. 反对者",
+  ordinary:"adj. 普通的",
+  outcome:"n. 结果",
+  pour:"v. 倾注",
+  power:"n. 权力，力量",
+  procedure:"n. 程序",
+  productive:"adj. 富有成效的",
+  profit:"n. 利润",
+  reserve:"v./n. 保留，储备",
+  separation:"n. 分离",
+  spread:"v. 扩散",
+  sue:"v. 起诉",
+  supporter:"n. 支持者",
+  supreme:"adj. 最高的",
+  technical:"adj. 技术的",
+  tight:"adj. 紧的",
+  tighten:"v. 收紧",
+  voter:"n. 选民",
+  voting:"n. 投票",
+
+  // ---- Phrases ----
+  "according to":"prep. 根据",
+  "at least":"phr. 至少",
+  "base point":"n. 基点（金融）",
+  "basis point":"n. 基点",
+  "both parties":"n. 两党",
+  "broke through":"phr. 突破",
+  "capability building":"n. 能力建设",
+  "capital goods":"n. 资本品",
+  "capital spending":"n. 资本支出",
+  "clinical trial":"n. 临床试验",
+  "core capital goods":"n. 核心资本品",
+  "credit default swap":"n. 信用违约互换",
+  "data center":"n. 数据中心",
+  "due to":"prep. 由于",
+  "fda approved":"adj. FDA批准的",
+  "fed chair":"n. 美联储主席",
+  "federal reserve":"n. 美联储",
+  "for example":"phr. 例如",
+  "gas price":"n. 汽油价格",
+  "gene editing":"n. 基因编辑",
+  "genetic disease":"n. 遗传疾病",
+  "in order to":"phr. 为了",
+  "in terms of":"phr. 就……而言",
+  "interest rate":"n. 利率",
+  "labor market":"n. 劳动力市场",
+  "market cap":"n. 市值",
+  "market value":"n. 市值",
+  "midterm election":"n. 中期选举",
+  "military action":"n. 军事行动",
+  "more than":"phr. 超过，多于",
+  "nuclear agreement":"n. 核协议",
+  "of course":"phr. 当然",
+  "on the other hand":"phr. 另一方面",
+  "one hand":"phr. 一方面",
+  "over time":"phr. 随着时间的推移",
+  "point out":"phr. 指出",
+  "prime minister":"n. 总理，首相",
+  "private education":"n. 私立教育",
+  "rather than":"phr. 而不是",
+  "record high":"n. 历史新高",
+  "revised upward":"phr. 上调修正",
+  "sell off":"n. 抛售",
+  "sell-off":"n. 抛售",
+  "set up":"phr. 建立",
+  "shipping cost":"n. 运输成本",
+  "single digit":"adj. 个位数的",
+  "spare part":"n. 备件",
+  "statistical illusion":"n. 统计幻觉",
+  "strait of hormuz":"n. 霍尔木兹海峡",
+  "take office":"phr. 就职",
+  "the fed":"n. 美联储",
+  "the pentagon":"n. 五角大楼",
+  "the us":"n. 美国",
+  "the white house":"n. 白宫",
+  "turn out":"phr. 结果是",
+  "upper hand":"n. 优势，上风",
+  "wage growth":"n. 工资增长",
+  "white house":"n. 白宫",
+  "credit card":"n. 信用卡",
+  "foreign ministry":"n. 外交部",
+  "mail ballot":"n. 邮寄选票",
+  "mail-in voting":"n. 邮寄投票",
+  "separation of powers":"n. 三权分立",
+  "state media":"n. 官方媒体",
+  "supreme court":"n. 最高法院",
+  "supreme leader":"n. 最高领袖",
+};
+
+// ============================================================
+//  WORD LOOKUP ENGINE
+// ============================================================
+const popover = document.getElementById('word-popover');
+const popWord = document.getElementById('pop-word');
+const popPos = document.getElementById('pop-pos');
+const popMeaning = document.getElementById('pop-meaning');
+const popClose = document.getElementById('pop-close-btn');
+const selToolbar = document.getElementById('sel-toolbar');
+const selWordSpan = document.getElementById('sel-word');
+const historyList = document.getElementById('history-list');
+const historyToggle = document.getElementById('history-toggle');
+const historyBadge = document.getElementById('history-badge');
+const historyClear = document.getElementById('history-clear');
+
+let popoverTimer = null;
+let activeWordEl = null;
+let lookupHistory = [];
+
+// Load history from localStorage
+try {
+  const saved = localStorage.getItem('wordbuddy_history');
+  if (saved) lookupHistory = JSON.parse(saved);
+  updateHistoryBadge();
+} catch(e) {}
+
+// ---- Normalize word for dictionary lookup ----
+function normalizeWord(word) {
+  return word.trim().toLowerCase()
+    .replace(/[.,;:!?()"'']+$/g, '')
+    .replace(/^[.,;:!?()"'']+/g, '')
+    .replace(/['']s$/g, '')
+    .replace(/ing$/g, '')
+    .replace(/ed$/g, '')
+    .replace(/s$/g, '');
+}
+
+// ---- Lookup a word in the dictionary ----
+function lookupWord(raw) {
+  const word = normalizeWord(raw);
+  if (!word || word.length < 2) return null;
+
+  // Try exact match first
+  if (DICT[word]) return { word: raw.trim(), meaning: DICT[word] };
+
+  // Try original (un-normalized) lowercase
+  const orig = raw.trim().toLowerCase().replace(/[^\w\s-]/g, '');
+  if (DICT[orig]) return { word: raw.trim(), meaning: DICT[orig] };
+
+  // Try multi-word phrases around the word
+  // (handled by selection lookup)
+
+  // Try without trailing 's', 'ing', 'ed'
+  let base = word;
+  if (base.endsWith('ing') && DICT[base]) return { word: raw.trim(), meaning: DICT[base] };
+  base = word.replace(/ing$/, '');
+  if (DICT[base]) return { word: raw.trim(), meaning: DICT[base] };
+  base = word.replace(/ed$/, '');
+  if (DICT[base]) return { word: raw.trim(), meaning: DICT[base] + ' (past tense)' };
+
+  // Try re-adding 'e' for past tense (e.g., "used" -> "use")
+  if (word.endsWith('ed')) {
+    base = word.slice(0, -2);
+    if (DICT[base]) return { word: raw.trim(), meaning: DICT[base] + ' (past tense)' };
+    base = word.slice(0, -1) + 'e';
+    if (DICT[base]) return { word: raw.trim(), meaning: DICT[base] + ' (past tense)' };
+  }
+
+  // Try re-adding 'y' for plural (e.g., "companies" -> "company")
+  if (word.endsWith('ies')) {
+    base = word.slice(0, -3) + 'y';
+    if (DICT[base]) return { word: raw.trim(), meaning: DICT[base] + ' (plural)' };
+  }
+
+  return null;
+}
+
+// ---- Show popover ----
+function showPopover(x, y, word, meaning) {
+  // Clear any hide timer
+  if (popoverTimer) { clearTimeout(popoverTimer); popoverTimer = null; }
+
+  // Parse meaning: "pos. 中文"
+  const match = meaning.match(/^(\w+\.?)\s*(.*)/);
+  const pos = match ? match[1] : '';
+  const zh = match ? match[2] : meaning;
+
+  popWord.textContent = word;
+  popPos.textContent = pos;
+  popMeaning.innerHTML = '<span class="zh">' + zh + '</span>';
+
+  // Position
+  const pw = popover.offsetWidth;
+  const ph = popover.offsetHeight;
+  let left = x + 12;
+  let top = y - ph - 8;
+
+  if (top < 10) top = y + 20;
+  if (left + pw > window.innerWidth - 10) left = x - pw - 12;
+  if (left < 10) left = 10;
+
+  popover.style.left = left + 'px';
+  popover.style.top = top + 'px';
+  popover.classList.add('visible');
+}
+
+function hidePopover() {
+  popover.classList.remove('visible');
+}
+
+// ---- Add to history ----
+function addToHistory(word, meaning) {
+  // Deduplicate
+  lookupHistory = lookupHistory.filter(h => h.word !== word);
+  lookupHistory.unshift({ word, meaning });
+  if (lookupHistory.length > 30) lookupHistory.pop();
+  try { localStorage.setItem('wordbuddy_history', JSON.stringify(lookupHistory)); } catch(e) {}
+  updateHistoryBadge();
+  renderHistory();
+}
+
+function updateHistoryBadge() {
+  const count = lookupHistory.length;
+  historyBadge.textContent = count;
+  if (count > 0) {
+    historyBadge.classList.add('show');
+  } else {
+    historyBadge.classList.remove('show');
+  }
+}
+
+function renderHistory() {
+  historyList.innerHTML = '';
+  if (lookupHistory.length === 0) {
+    historyList.innerHTML = '<div style="color:#aaa;text-align:center;padding:8px;font-size:0.8rem;">No words looked up yet</div>';
+    return;
+  }
+  const clearDiv = document.createElement('div');
+  clearDiv.id = 'history-clear';
+  clearDiv.textContent = 'Clear all';
+  clearDiv.onclick = () => {
+    lookupHistory = [];
+    localStorage.removeItem('wordbuddy_history');
+    updateHistoryBadge();
+    renderHistory();
+  };
+  historyList.appendChild(clearDiv);
+
+  lookupHistory.forEach(h => {
+    const div = document.createElement('div');
+    div.className = 'h-item';
+    const match = h.meaning.match(/^(\w+\.?)\s*(.*)/);
+    const zh = match ? match[2] : h.meaning;
+    div.innerHTML = '<span class="h-word">' + h.word + '</span><span class="h-zh">' + zh + '</span>';
+    div.onclick = (e) => {
+      e.stopPropagation();
+      historyList.classList.remove('open');
+    };
+    historyList.appendChild(div);
+  });
+}
+
+// ---- Handle click on words in news content ----
+document.querySelectorAll('.news-card p, .news-card h3').forEach(el => {
+  el.addEventListener('click', function(e) {
+    // Only handle direct clicks on text, not on links or other elements
+    const sel = window.getSelection();
+    if (sel.toString().trim()) return; // Don't interfere with selection
+
+    // Find the word under click
+    const range = document.caretRangeFromPoint(e.clientX, e.clientY);
+    if (!range) return;
+
+    // Get the word at the click point
+    const textNode = range.startContainer;
+    if (textNode.nodeType !== Node.TEXT_NODE) return;
+
+    const text = textNode.textContent;
+    const offset = range.startOffset;
+
+    // Find word boundaries
+    let start = offset;
+    while (start > 0 && /[\w'-]/.test(text[start - 1])) start--;
+    let end = offset;
+    while (end < text.length && /[\w'-]/.test(text[end])) end++;
+
+    const clickedWord = text.slice(start, end).trim();
+    if (!clickedWord || clickedWord.length < 2) return;
+
+    // Lookup
+    const result = lookupWord(clickedWord);
+    if (!result) {
+      hidePopover();
+      return;
+    }
+
+    // Remove active from previous
+    if (activeWordEl) activeWordEl.classList.remove('active');
+
+    // Highlight the word span
+    const span = document.createElement('span');
+    span.className = 'lookup-word active';
+    span.textContent = clickedWord;
+
+    // Replace text node with span
+    const before = text.slice(0, start);
+    const after = text.slice(end);
+    const beforeNode = document.createTextNode(before);
+    const afterNode = document.createTextNode(after);
+
+    const parent = textNode.parentNode;
+    parent.insertBefore(beforeNode, textNode);
+    parent.insertBefore(span, textNode);
+    parent.insertBefore(afterNode, textNode);
+    parent.removeChild(textNode);
+
+    activeWordEl = span;
+
+    // Cleanup after a delay
+    setTimeout(() => {
+      if (activeWordEl === span) {
+        span.classList.remove('active');
+      }
+    }, 3000);
+
+    // Show popover
+    const rect = span.getBoundingClientRect();
+    showPopover(rect.left + rect.width / 2, rect.top, result.word, result.meaning);
+
+    // Add to history
+    addToHistory(result.word, result.meaning);
+  });
+});
+
+// ---- Selection-based lookup ----
+document.addEventListener('mouseup', function(e) {
+  setTimeout(() => {
+    const sel = window.getSelection();
+    const text = sel.toString().trim();
+
+    if (!text || text.length < 2 || text.length > 40) {
+      selToolbar.classList.remove('visible');
+      return;
+    }
+
+    // Check if selection is within news-card
+    let node = sel.anchorNode;
+    let inNewsCard = false;
+    while (node) {
+      if (node.classList && node.classList.contains('news-card')) {
+        inNewsCard = true;
+        break;
+      }
+      node = node.parentNode;
+    }
+    if (!inNewsCard) {
+      selToolbar.classList.remove('visible');
+      return;
+    }
+
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+
+    selWordSpan.textContent = text;
+
+    let left = rect.left + rect.width / 2 - selToolbar.offsetWidth / 2;
+    let top = rect.bottom + 8;
+    if (left < 10) left = 10;
+    if (left + selToolbar.offsetWidth > window.innerWidth - 10) left = window.innerWidth - selToolbar.offsetWidth - 10;
+
+    selToolbar.style.left = left + 'px';
+    selToolbar.style.top = top + 'px';
+    selToolbar.classList.add('visible');
+    selToolbar._selectedText = text;
+  }, 10);
+});
+
+selToolbar.addEventListener('click', function() {
+  const text = selToolbar._selectedText;
+  if (!text) return;
+
+  // Try exact phrase first
+  const phraseKey = text.toLowerCase();
+  let result = null;
+  if (DICT[phraseKey]) {
+    result = { word: text, meaning: DICT[phraseKey] };
+  } else {
+    // Try individual words
+    const words = text.split(/\s+/);
+    for (const w of words) {
+      result = lookupWord(w);
+      if (result) break;
+    }
+  }
+
+  if (result) {
+    const rect = selToolbar.getBoundingClientRect();
+    showPopover(rect.left + rect.width / 2, rect.top, result.word, result.meaning);
+    addToHistory(result.word, result.meaning);
+  }
+
+  selToolbar.classList.remove('visible');
+  window.getSelection().removeAllRanges();
+});
+
+// ---- Hide popover when clicking outside ----
+document.addEventListener('click', function(e) {
+  // Don't hide if click is inside any news-card (user is clicking on text)
+  if (e.target.closest('.news-card')) return;
+  // Don't hide if click is on the popover itself
+  if (popover.contains(e.target)) return;
+  // Don't hide if click is on the selection toolbar
+  if (e.target === selToolbar || selToolbar.contains(e.target)) return;
+  // Don't hide if click is on history panel
+  if (e.target.closest('#history-panel')) return;
+  // Otherwise, hide after a short delay
+  popoverTimer = setTimeout(() => {
+    hidePopover();
+  }, 200);
+});
+
+popover.addEventListener('mouseenter', () => {
+  if (popoverTimer) { clearTimeout(popoverTimer); popoverTimer = null; }
+});
+popover.addEventListener('mouseleave', () => {
+  popoverTimer = setTimeout(hidePopover, 300);
+});
+
+popClose.addEventListener('click', (e) => {
+  e.stopPropagation();
+  hidePopover();
+});
+
+// ---- Hide popover on scroll ----
+window.addEventListener('scroll', () => {
+  hidePopover();
+  selToolbar.classList.remove('visible');
+}, { passive: true });
+
+// ---- History Panel Toggle ----
+historyToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  renderHistory();
+  historyList.classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!historyList.contains(e.target) && e.target !== historyToggle && !historyToggle.contains(e.target)) {
+    historyList.classList.remove('open');
+  }
+});
+
+// ---- Keyboard shortcut: ESC to close ----
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    hidePopover();
+    selToolbar.classList.remove('visible');
+    historyList.classList.remove('open');
+  }
+});
+
+// ---- Initialize history badge ----
+updateHistoryBadge();
+</script>
+
+</body>
+</html>
